@@ -4,10 +4,12 @@
 
 Chat mode runs the full RAG pipeline: classify → expand → hybrid retrieve → confidence check → rerank → synthesise → answer.
 
+Responses stream to the UI token by token — words appear as they are generated rather than waiting for the complete answer.
+
 ### Starting a Chat Session
 
 ```bash
-streamlit run app.py      # web UI
+streamlit run app.py      # web UI (with streaming)
 python main.py            # terminal
 ```
 

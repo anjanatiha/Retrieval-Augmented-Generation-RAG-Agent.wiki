@@ -103,7 +103,7 @@ Agent mode uses a different synthesis path. It makes targeted searches for speci
 
 ```bash
 source rag_env_311/bin/activate
-pytest                          # all local tests (843)
+pytest                          # all local tests (859)
 pytest --cov=src               # with coverage
 cd huggingface && pytest       # HF Space tests (385)
 ```

@@ -31,6 +31,8 @@ This constraint was chosen deliberately: it forces clear ownership boundaries, p
 | `metrics.py` | 7 stateless scoring functions |
 | `benchmark_report.py` | Stateless terminal report formatting |
 | `tool_benchmarks.py` | Agent tool benchmark suite |
+| `query_utils.py` | Stateless query helpers: `classify_query`, `smart_top_n`, `build_instruction_prompt` |
+| `ragas_eval.py` | RAGAS LLM-as-judge evaluation (optional — `pip install -e ".[eval]"`) |
 
 ---
 
@@ -52,16 +54,20 @@ VectorStore.build_or_load()
   BM25Okapi()               ← keyword index
       │
       ▼ index ready
-VectorStore.run_pipeline(query)
-  _classify_query()         ← factual / comparison / summarise / general
-  _smart_top_n()            ← retrieval budget per query type
+VectorStore.prepare_pipeline(query)   ← classify → retrieve → rerank → return stream
+  classify_query()          ← factual / comparison / summarise / general (query_utils)
+  smart_top_n()             ← retrieval budget per query type (query_utils)
   _expand_query()           ← 2 LLM rewrites + original = 3 queries
   _hybrid_retrieve()        ← BM25 + dense fusion (alpha=0.5)
   _check_confidence()       ← skip LLM if best score < threshold
   _rerank()                 ← type-aware LLM scoring via reranker.py
-  _build_instruction_prompt() ← length-hinted anti-hallucination prompt
-  ollama.chat()             ← response generation
+  build_instruction_prompt() ← length-hinted anti-hallucination prompt (query_utils)
+  ollama.chat(stream=True)  ← token stream returned to caller
+
+VectorStore.finalize_pipeline(query, qtype, reranked, raw_response)
   _filter_hallucination()   ← truncate pivot phrases after no-info admissions
+  conversation history      ← updated with filtered response
+  logger.log_interaction()  ← interaction saved to rag_logs.json
       │
       ▼ answer + metadata
 ```

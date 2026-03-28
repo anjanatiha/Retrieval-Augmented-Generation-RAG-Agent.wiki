@@ -10,8 +10,10 @@ python3.11 -m venv rag_env_311
 source rag_env_311/bin/activate
 
 pip install -r requirements.txt
-pip install pytest pytest-cov pytest-mock xlwt
-pip install -e . --no-deps
+pip install -e ".[dev]"        # pytest, pre-commit, xlwt
+
+# Install pre-commit hooks (runs automatically before every git commit)
+pre-commit install
 ```
 
 ---
@@ -22,7 +24,7 @@ pip install -e . --no-deps
 src/rag/          ← Core RAG system (4 classes + modules)
 src/ui/           ← Streamlit UI modules
 src/cli/          ← Terminal interface
-tests/            ← Local test suite (843 tests)
+tests/            ← Local test suite (859 tests)
 huggingface/      ← HF Space deployment + mirror test suite (385 tests)
 ```
 
@@ -100,6 +102,26 @@ All code must meet production standard:
 | Source files | 500 lines | Split along a clear conceptual boundary immediately |
 | Entry points (`app.py`, `main.py`) | 50 lines | Move excess to a handler or runner module |
 | Test files | 500 lines (soft) | Split by class or concern |
+
+---
+
+## Pre-Commit Hooks
+
+Pre-commit hooks run automatically before every `git commit`. They enforce:
+
+| Hook | What it checks |
+|------|---------------|
+| `trailing-whitespace` | Removes trailing spaces |
+| `end-of-file-fixer` | Ensures files end with a newline |
+| `check-yaml` / `check-json` / `check-toml` | Validates config file syntax |
+| `isort` | Keeps imports sorted (black profile, 120-char line length) |
+| `flake8` | Catches syntax errors and undefined names (`--select=E9,F63,F7,F82`) |
+
+Run them manually on all files:
+
+```bash
+pre-commit run --all-files
+```
 
 ---
 

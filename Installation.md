@@ -58,6 +58,17 @@ pip install -r requirements.txt
 
 > **Important:** Always activate the virtual environment (`source rag_env_311/bin/activate`) before running any command. The system Python will not have the required packages.
 
+**Optional — development and evaluation tools:**
+
+```bash
+# Pre-commit hooks (auto-lint before every commit)
+pip install -e ".[dev]"
+pre-commit install
+
+# RAGAS evaluation
+pip install -e ".[eval]"
+```
+
 ---
 
 ## Step 4 — Start Ollama
@@ -86,6 +97,9 @@ python main.py --agent
 
 # Benchmark evaluation
 python main.py --benchmark
+
+# RAGAS LLM-as-judge evaluation (requires: pip install -e ".[eval]")
+python main.py --ragas
 ```
 
 Open [http://localhost:8501](http://localhost:8501) for the web UI.

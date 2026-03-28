@@ -28,6 +28,8 @@ A fully local, production-grade Retrieval-Augmented Generation system. Upload do
 - **Hybrid search** — BM25 + dense vector fusion for higher recall than either approach alone
 - **Type-aware reranking** — 7 document-type-specific LLM reranker prompts optimised for structured data
 - **Agent mode** — autonomous ReAct loop with 6 tools: search, calculator, summarise, sentiment, translate, finish
+- **Streaming responses** — tokens appear word by word as they generate; no waiting for the full answer
+- **RAGAS evaluation** — `python main.py --ragas` runs industry-standard LLM-as-judge metrics (Faithfulness, ResponseRelevancy, ContextPrecision, ContextRecall)
 - **Benchmark score** — 0.808 overall across 7 metrics (faithfulness, relevancy, keyword recall, MRR, and more)
 
 ---

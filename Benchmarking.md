@@ -4,10 +4,12 @@
 
 ```bash
 source rag_env_311/bin/activate
-python main.py --benchmark
+
+python main.py --benchmark     # custom 7-metric pipeline + agent tool tests
+python main.py --ragas         # RAGAS LLM-as-judge evaluation (see below)
 ```
 
-The benchmark runs two phases automatically:
+**`--benchmark`** runs two phases automatically:
 
 1. **RAG pipeline** — 15 questions across 4 domains, 7 metrics
 2. **Agent tools** — 18 tests across 5 tools
@@ -45,7 +47,32 @@ Results are saved to:
 
 ---
 
-## Current Scores (v1.2.2)
+## RAGAS Evaluation
+
+RAGAS adds four industry-standard LLM-as-judge metrics alongside the custom benchmark. Install the optional dependencies first:
+
+```bash
+pip install -e ".[eval]"
+```
+
+Then run:
+
+```bash
+python main.py --ragas
+```
+
+| Metric | What it measures |
+|--------|-----------------|
+| **Faithfulness** | Every claim in the answer is grounded in the retrieved context |
+| **ResponseRelevancy** | The answer directly addresses the question asked |
+| **ContextPrecision** | The most relevant chunks are ranked highest |
+| **ContextRecall** | Retrieved context covers the ground truth answer |
+
+RAGAS uses the same `DEFAULT_TEST_CASES` as `--benchmark`. To run on custom questions, call `run_ragas_evaluation()` directly — see [docs_technical/BENCHMARK.md](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/blob/main/docs_technical/BENCHMARK.md).
+
+---
+
+## Current Scores (v1.3.1)
 
 Measured against 15 questions across 4 domains: cat facts, Python language, team members CSV, and machine learning.
 
