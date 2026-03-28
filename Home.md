@@ -39,3 +39,9 @@ A fully local, production-grade Retrieval-Augmented Generation system. Upload do
 - [Release Notes](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/releases)
 - [Issue Tracker](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/issues)
 - [Architecture Deep-Dive](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/blob/main/docs_technical/ARCHITECTURE.md)
+
+---
+
+## Acknowledgements
+
+This project extends the [Make Your Own RAG](https://huggingface.co/blog/ngxson/make-your-own-rag) tutorial by ngxson (Hugging Face). The original provided a minimal ChromaDB + Ollama retrieval loop; hybrid search, type-aware reranking, agent mode, benchmarking, multi-format ingestion, and the production architecture were built on top of that foundation.
