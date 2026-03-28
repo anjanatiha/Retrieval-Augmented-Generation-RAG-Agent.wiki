@@ -1,5 +1,33 @@
 # Installation
 
+## Option A — Docker (recommended for most users)
+
+Run the full stack with no Python setup required.
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent.git
+cd Retrieval-Augmented-Generation-RAG-Agent
+
+# 2. Pull models (one-time, ~2.3 GB)
+docker compose run --rm ollama ollama pull hf.co/CompendiumLabs/bge-base-en-v1.5-gguf
+docker compose run --rm ollama ollama pull hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF
+
+# 3. Start
+docker compose up
+```
+
+Open [http://localhost:8501](http://localhost:8501).
+
+**NVIDIA GPU:**
+```bash
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up
+```
+
+---
+
+## Option B — Local Python Install
+
 ## Prerequisites
 
 | Requirement | Version | Notes |
