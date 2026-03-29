@@ -38,6 +38,7 @@ A fully local, production-grade Retrieval-Augmented Generation system. Upload do
 
 - [GitHub Repository](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent)
 - [Live Demo — Hugging Face](https://huggingface.co/spaces/anjanatiha2024/Rag-Agent)
+- [Blog Post — Medium](https://medium.com/@anjanatiha/rag-58d2497529d0)
 - [Release Notes](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/releases)
 - [Issue Tracker](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/issues)
 - [Architecture Deep-Dive](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/blob/main/docs_technical/ARCHITECTURE.md)
