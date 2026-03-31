@@ -138,7 +138,12 @@ pre-commit run --all-files
 
 ## Reporting Issues
 
-Please include in your issue report:
+Use the issue templates when opening a GitHub issue — they will prompt you for the right information automatically.
+
+- **Bug Report** — for unexpected behavior or errors
+- **Feature Request** — for new ideas or improvements
+
+Please include:
 
 1. A clear description of the problem or feature request
 2. Steps to reproduce (for bugs)
@@ -146,3 +151,11 @@ Please include in your issue report:
 4. Relevant error messages or logs
 
 [Open an issue →](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/issues)
+
+---
+
+## Reporting Security Vulnerabilities
+
+Do **not** open a public issue for security vulnerabilities. Email **anjanatiha@gmail.com** instead.
+
+See [SECURITY.md](https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/blob/main/SECURITY.md) for the full policy.
