@@ -2,6 +2,8 @@
 
 ## Development Setup
 
+> For end-user installation (Docker or local Python), see the [Installation](Installation) wiki page.
+
 ```bash
 git clone https://github.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent.git
 cd Retrieval-Augmented-Generation-RAG-Agent
@@ -47,6 +49,8 @@ cd huggingface && pytest
 # Single file
 pytest tests/test_vector_store.py -v
 ```
+
+**859 local · 385 HF Space · 1,244 total — all passing.**
 
 All tests must pass before submitting a pull request.
 
