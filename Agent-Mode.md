@@ -1,5 +1,7 @@
 # Agent Mode
 
+[![HuggingFace Agent Demo](https://raw.githubusercontent.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/main/assets/huggingface_ragdoll.png)](https://huggingface.co/spaces/anjanatiha2024/Rag-Agent)
+
 Agent mode uses a ReAct (Reason + Act) loop. The model decides which tool to call, observes the result, and repeats until it has enough information to produce a final answer.
 
 ## Enabling Agent Mode

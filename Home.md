@@ -2,6 +2,10 @@
 
 A fully local, production-grade Retrieval-Augmented Generation system. Upload documents, ask questions in plain English, and receive accurate answers with source citations — all running on your machine with no cloud dependencies.
 
+[![Live Demo](https://raw.githubusercontent.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/main/assets/huggingface_ragdoll.png)](https://huggingface.co/spaces/anjanatiha2024/Rag-Agent)
+
+*Click the image to try the live demo on Hugging Face.*
+
 ---
 
 ## Pages

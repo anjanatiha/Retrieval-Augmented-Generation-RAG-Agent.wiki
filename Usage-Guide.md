@@ -1,5 +1,11 @@
 # Usage Guide
 
+![Streamlit Chat](https://raw.githubusercontent.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/main/assets/streamlit_rag_before.png)
+
+![Streamlit Pipeline](https://raw.githubusercontent.com/anjanatiha/Retrieval-Augmented-Generation-RAG-Agent/main/assets/streamlit_rag_after.png)
+
+---
+
 ## Chat Mode
 
 Chat mode runs the full RAG pipeline: classify → expand → hybrid retrieve → confidence check → rerank → synthesise → answer.
